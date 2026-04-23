@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>...</title>
+  <style>
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background-color: #002200; /* Donkergroen */
+      color: #00ff00; /* Neon groene tekst voor de som */
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #hiddenButton {
+      position: absolute;
+      width: 80px; /* Iets groter gemaakt */
+      height: 80px;
+      /* Een heel klein beetje zichtbaar (5% wit), zodat het iets makkelijker is */
+      background-color: rgba(255, 255, 255, 0.05); 
+      border: none;
+      border-radius: 50%; /* Rond maakt het natuurlijker */
+      cursor: pointer; /* Nu zie je het handje weer */
+      z-index: 1000;
+      transition: background-color 0.3s;
+    }
+
+    #hiddenButton:hover {
+      background-color: rgba(255, 255, 255, 0.1); /* Licht op als je eroverheen gaat */
+    }
+
+    #gameContainer {
+      display: none;
+      text-align: center;
+      padding: 40px;
+      border: 2px solid #004400;
+      border-radius: 15px;
+      background-color: #001100;
+      box-shadow: 0 0 20px rgba(0,255,0,0.1);
+    }
+
+    input {
+      padding: 10px;
+      width: 60px;
+      font-size: 1.5rem;
+      background: #000;
+      color: #00ff00;
+      border: 1px solid #00ff00;
+      margin: 20px;
+      outline: none;
+      text-align: center;
+    }
+
+    button.check {
+      padding: 10px 25px;
+      background-color: #004400;
+      color: #00ff00;
+      border: 1px solid #00ff00;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button.check:hover {
+      background-color: #006600;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="hiddenButton"></button>
+
+  <div id="gameContainer">
+    <div id="question" style="font-size: 2.5rem; margin-bottom: 10px;"></div>
+    <input type="number" id="answer" autocomplete="off">
+    <br>
+    <button class="check" onclick="checkAnswer()">?</button>
+  </div>
+
+  <script>
+    const btn = document.getElementById("hiddenButton");
+    const container = document.getElementById("gameContainer");
+
+    function moveButton() {
+      // De knop blijft binnen het zichtbare veld
+      const x = Math.floor(Math.random() * (window.innerWidth - 100));
+      const y = Math.floor(Math.random() * (window.innerHeight - 100));
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+
+    function generateSixQuestion() {
+      const types = ['plus', 'min', 'keer'];
+      const type = types[Math.floor(Math.random() * types.length)];
+      let a, b, som;
+
+      if (type === 'plus') {
+        a = Math.floor(Math.random() * 7);
+        b = 6 - a;
+        som = `${a} + ${b}`;
+      } else if (type
